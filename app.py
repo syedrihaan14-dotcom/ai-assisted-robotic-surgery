@@ -12,6 +12,30 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #F4F7FB;
+    }
+    h1 {
+        color: #123B5D;
+        font-weight: 800;
+    }
+    h2, h3 {
+        color: #176B87;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #E5EEF5;
+    }
+    div[data-testid="stMetric"] {
+        background-color: white;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid #D9E3EC;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 @st.cache_resource
 def load_model():
     return YOLO("best.pt")
