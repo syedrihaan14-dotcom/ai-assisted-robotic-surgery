@@ -12,21 +12,30 @@ st.set_page_config(
     layout="wide"
 )
 
+
 st.markdown("""
 <style>
     .stApp {
         background-color: #F4F7FB;
-    }
-    h1 {
         color: #123B5D;
-        font-weight: 800;
     }
-    h2, h3 {
-        color: #176B87;
+
+    h1, h2, h3 {
+        color: #123B5D !important;
     }
+
+    p, label, span {
+        color: #123B5D;
+    }
+
     [data-testid="stSidebar"] {
         background-color: #E5EEF5;
     }
+
+    [data-testid="stSidebar"] * {
+        color: #123B5D !important;
+    }
+
     div[data-testid="stMetric"] {
         background-color: white;
         padding: 15px;
@@ -35,6 +44,7 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_model():
