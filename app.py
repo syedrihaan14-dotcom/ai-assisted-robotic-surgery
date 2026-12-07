@@ -222,6 +222,54 @@ elif page == "AI Video Segmentation":
                     if path and os.path.exists(path):
                         os.remove(path)
 
+    st.divider()
+    st.subheader("13-Class Semantic Segmentation Colour Legend")
+
+    class_names = [
+        "Black Background",
+        "Abdominal Wall",
+        "Liver",
+        "Gastrointestinal Tract",
+        "Fat",
+        "Grasper",
+        "Connective Tissue",
+        "Blood",
+        "Cystic Duct",
+        "L-hook Electrocautery",
+        "Gallbladder",
+        "Hepatic Vein",
+        "Liver Ligament"
+    ]
+
+    class_colours = [
+        "#000000",
+        "#5050FF",
+        "#50FF50",
+        "#FF5050",
+        "#32C8FF",
+        "#C832FF",
+        "#DCDC32",
+        "#B43232",
+        "#FF64B4",
+        "#328CFF",
+        "#FFB432",
+        "#50FFB4",
+        "#C8C8C8"
+    ]
+
+    legend_columns = st.columns(3)
+
+    for i, name in enumerate(class_names):
+        with legend_columns[i % 3]:
+            st.markdown(
+                f'<span style="display:inline-block;'
+                f'width:16px;height:16px;'
+                f'background-color:{class_colours[i]};'
+                f'margin-right:9px;border:1px solid gray;"></span>'
+                f'{i}. {name}',
+                unsafe_allow_html=True
+            )
+
 elif page == "Model Performance":
     st.header("Model Performance")
     st.subheader("Fine-tuned Model - Validation Results")
